@@ -16,10 +16,12 @@ void setupServiceLocator() {
     HomeRepoImpl(apiService: getIt.get<ApiService>()),
   );
 
-  // Store Repo جديدة
+  // Store Repo
   getIt.registerSingleton<StoreRepoImpl>(
     StoreRepoImpl(apiService: getIt.get<ApiService>()),
   );
+
+  // Search Repo
   getIt.registerSingleton<SearchRepoImpl>(
     SearchRepoImpl(apiService: getIt.get<ApiService>()),
   );

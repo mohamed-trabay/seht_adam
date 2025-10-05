@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_router.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 import 'package:unique_supplement/core/utiles/assets.dart';
 
 class CustomDrawer extends StatelessWidget {
@@ -10,6 +10,8 @@ class CustomDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
@@ -31,7 +33,7 @@ class CustomDrawer extends StatelessWidget {
 
           ListTile(
             leading: const Icon(Icons.account_circle),
-            title: const Text(AppStrings.profile),
+            title: Text(lang.profile),
             onTap: () {
               GoRouter.of(context).push(AppRouter.kPrpfielView);
             },
@@ -39,7 +41,7 @@ class CustomDrawer extends StatelessWidget {
 
           ListTile(
             leading: const Icon(Icons.settings),
-            title: const Text(AppStrings.settings),
+            title: Text(lang.settings),
             onTap: () {
               GoRouter.of(context).push(AppRouter.ksettingsView);
             },
@@ -47,7 +49,7 @@ class CustomDrawer extends StatelessWidget {
 
           ListTile(
             leading: const Icon(Icons.help_outline),
-            title: const Text(AppStrings.help),
+            title: Text(lang.help),
             onTap: () {
               Navigator.pop(context);
             },
@@ -62,10 +64,7 @@ class CustomDrawer extends StatelessWidget {
 
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
-            title: const Text(
-              AppStrings.logout,
-              style: TextStyle(color: Colors.red),
-            ),
+            title: Text(lang.logout, style: TextStyle(color: Colors.red)),
             onTap: () {
               Navigator.pop(context);
               _showLogoutDialog(context);
@@ -77,11 +76,13 @@ class CustomDrawer extends StatelessWidget {
   }
 
   void _showLogoutDialog(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder:
           (context) => AlertDialog(
-            title: const Text(AppStrings.logout),
+            title: Text(lang.logout),
             content: const Text('هل أنت متأكد من تسجيل الخروج؟'),
             actions: [
               TextButton(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/widgets/custom_app_bar.dart';
 import 'package:unique_supplement/features/cart/presentation/view/widgets/user_details_form.dart';
 
@@ -10,12 +10,14 @@ class UserDetailsViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.all(20.0.r),
         child: Column(
           children: [
-            const CustomAppBar(title: AppStrings.userInfo),
+            CustomAppBar(title: lang.userInfo),
             SizedBox(height: 26.h),
             UserDetailsForm(amount: amount),
           ],

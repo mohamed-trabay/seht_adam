@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/api_keys.dart';
 import 'package:unique_supplement/features/cart/data/models/cart_model.dart';
 import 'package:unique_supplement/features/cart/presentation/manger/cubit/cart_cubit.dart';
@@ -12,7 +13,6 @@ import 'package:unique_supplement/features/payment/presentation/views/widgets/pa
 import 'package:unique_supplement/features/drawer/data/models/user_info_model.dart';
 import 'package:unique_supplement/features/drawer/presentation/manger/user_cubit/user_cubit.dart';
 import 'package:unique_supplement/features/cart/presentation/view/widgets/custom_text_form_field.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 
 class UserDetailsForm extends StatefulWidget {
   const UserDetailsForm({super.key, required this.amount});
@@ -67,6 +67,8 @@ class _UserDetailsFormState extends State<UserDetailsForm> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return BlocConsumer<OrderCubit, OrderState>(
       listener: (context, state) async {
         if (state is OrderLoading) {
@@ -101,6 +103,7 @@ class _UserDetailsFormState extends State<UserDetailsForm> {
             );
           } catch (e) {
             ScaffoldMessenger.of(
+              // ignore: use_build_context_synchronously
               context,
             ).showSnackBar(SnackBar(content: Text('خطأ في بدء الدفع: $e')));
           }
@@ -118,95 +121,83 @@ class _UserDetailsFormState extends State<UserDetailsForm> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               FormTextField(
-                label: AppStrings.firstName,
+                label: lang.firstName,
                 controller: firstNameController,
                 validator:
-                    (v) =>
-                        v == null || v.isEmpty
-                            ? AppStrings.enterFirstName
-                            : null,
+                    (v) => v == null || v.isEmpty ? lang.enterFirstName : null,
               ),
               SizedBox(height: 20.h),
               FormTextField(
-                label: AppStrings.lastName,
+                label: lang.lastName,
                 controller: lastNameController,
                 validator:
-                    (v) =>
-                        v == null || v.isEmpty
-                            ? AppStrings.enterLastName
-                            : null,
+                    (v) => v == null || v.isEmpty ? lang.enterLastName : null,
               ),
               SizedBox(height: 20.h),
               FormTextField(
-                label: AppStrings.email,
+                label: lang.email,
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
                 validator: (v) {
-                  if (v == null || v.isEmpty) return AppStrings.enterEmail;
-                  if (!v.contains('@')) return AppStrings.invalidEmail;
+                  if (v == null || v.isEmpty) return lang.enterEmail;
+                  if (!v.contains('@')) return lang.invalidEmail;
                   return null;
                 },
               ),
               SizedBox(height: 20.h),
               FormTextField(
-                label: AppStrings.phone,
+                label: lang.phone,
                 controller: phoneController,
                 keyboardType: TextInputType.phone,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 validator: (v) {
-                  if (v == null || v.isEmpty) return AppStrings.enterPhone;
+                  if (v == null || v.isEmpty) return lang.enterPhone;
                   if (!RegExp(r'^05\d{8}$').hasMatch(v)) {
-                    return AppStrings.invalidSaudiPhone;
+                    return lang.invalidSaudiPhone;
                   }
                   return null;
                 },
               ),
               SizedBox(height: 20.h),
               FormTextField(
-                label: AppStrings.whatsapp,
+                label: lang.whatsapp,
                 controller: whatsappController,
                 keyboardType: TextInputType.phone,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 validator: (v) {
-                  if (v == null || v.isEmpty) return AppStrings.enterWhatsapp;
+                  if (v == null || v.isEmpty) return lang.enterWhatsapp;
                   if (!RegExp(r'^05\d{8}$').hasMatch(v)) {
-                    return AppStrings.invalidSaudiPhone;
+                    return lang.invalidSaudiPhone;
                   }
                   return null;
                 },
               ),
               SizedBox(height: 20.h),
               FormTextField(
-                label: AppStrings.address,
+                label: lang.address,
                 controller: addressController,
                 validator:
-                    (v) =>
-                        v == null || v.isEmpty ? AppStrings.enterAddress : null,
+                    (v) => v == null || v.isEmpty ? lang.enterAddress : null,
               ),
               SizedBox(height: 20.h),
               Row(
                 children: [
                   Expanded(
                     child: FormTextField(
-                      label: AppStrings.country,
+                      label: lang.country,
                       controller: countryController,
                       validator:
                           (v) =>
-                              v == null || v.isEmpty
-                                  ? AppStrings.enterCountry
-                                  : null,
+                              v == null || v.isEmpty ? lang.enterCountry : null,
                     ),
                   ),
                   SizedBox(width: 25.w),
                   Expanded(
                     child: FormTextField(
-                      label: AppStrings.city,
+                      label: lang.city,
                       controller: cityController,
                       validator:
-                          (v) =>
-                              v == null || v.isEmpty
-                                  ? AppStrings.enterCity
-                                  : null,
+                          (v) => v == null || v.isEmpty ? lang.enterCity : null,
                     ),
                   ),
                 ],
@@ -216,25 +207,23 @@ class _UserDetailsFormState extends State<UserDetailsForm> {
                 children: [
                   Expanded(
                     child: FormTextField(
-                      label: AppStrings.street,
+                      label: lang.street,
                       controller: streetController,
                       validator:
                           (v) =>
-                              v == null || v.isEmpty
-                                  ? AppStrings.enterStreet
-                                  : null,
+                              v == null || v.isEmpty ? lang.enterStreet : null,
                     ),
                   ),
                   SizedBox(width: 25.w),
                   Expanded(
                     child: FormTextField(
-                      label: AppStrings.building,
+                      label: lang.building,
                       controller: buildingController,
                       keyboardType: TextInputType.number,
                       validator:
                           (v) =>
                               v == null || v.isEmpty
-                                  ? AppStrings.enterBuilding
+                                  ? lang.enterBuilding
                                   : null,
                     ),
                   ),
@@ -245,34 +234,32 @@ class _UserDetailsFormState extends State<UserDetailsForm> {
                 children: [
                   Expanded(
                     child: FormTextField(
-                      label: AppStrings.apartment,
+                      label: lang.apartment,
                       controller: apartmentController,
                       keyboardType: TextInputType.number,
                       validator:
                           (v) =>
                               v == null || v.isEmpty
-                                  ? AppStrings.enterApartment
+                                  ? lang.enterApartment
                                   : null,
                     ),
                   ),
                   SizedBox(width: 25.w),
                   Expanded(
                     child: FormTextField(
-                      label: AppStrings.floor,
+                      label: lang.floor,
                       controller: floorController,
                       keyboardType: TextInputType.number,
                       validator:
                           (v) =>
-                              v == null || v.isEmpty
-                                  ? AppStrings.enterFloor
-                                  : null,
+                              v == null || v.isEmpty ? lang.enterFloor : null,
                     ),
                   ),
                 ],
               ),
               SizedBox(height: 35.h),
               CustomButton(
-                title: AppStrings.continueToPay,
+                title: lang.continuePayment,
                 height: 45.h,
                 onPressed: () {
                   if (formKey.currentState!.validate()) {

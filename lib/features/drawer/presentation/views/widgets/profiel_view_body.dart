@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 import 'package:unique_supplement/core/utiles/assets.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/core/widgets/custom_app_bar.dart';
@@ -13,10 +13,12 @@ class ProfielViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return ListView(
       padding: EdgeInsets.all(20.r),
       children: [
-        CustomAppBar(title: AppStrings.profile),
+        CustomAppBar(title: lang.profile),
         SizedBox(height: 10.h),
         _buildProfileHeader(context),
         const Divider(
@@ -27,27 +29,27 @@ class ProfielViewBody extends StatelessWidget {
         ),
         CustomDrawerItem(
           icon: Icons.shopping_bag_outlined,
-          title: AppStrings.pastOrders,
+          title: lang.pastOrders,
           onTap: () => Navigator.pop(context),
         ),
         CustomDrawerItem(
           icon: Icons.replay_outlined,
-          title: AppStrings.refund,
+          title: lang.refund,
           onTap: () {},
         ),
         CustomDrawerItem(
           icon: Icons.privacy_tip_outlined,
-          title: AppStrings.privacy,
+          title: lang.privacy,
           onTap: () {},
         ),
         CustomDrawerItem(
           icon: Icons.description_outlined,
-          title: AppStrings.terms,
+          title: lang.terms,
           onTap: () {},
         ),
         CustomDrawerItem(
           icon: Icons.info_outline,
-          title: AppStrings.aboutUs,
+          title: lang.aboutUs,
           onTap: () {},
         ),
       ],
@@ -55,6 +57,8 @@ class ProfielViewBody extends StatelessWidget {
   }
 
   Widget _buildProfileHeader(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Container(
       padding: EdgeInsets.all(16.r),
       child: Row(
@@ -95,7 +99,7 @@ class ProfielViewBody extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        AppStrings.userName,
+                        lang.userName,
                         style: Styles.textStyle18.copyWith(color: Colors.grey),
                       ),
                       Text(

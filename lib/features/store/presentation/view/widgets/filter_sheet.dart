@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'filter_checkboxes.dart';
 import 'sort_by_section.dart';
@@ -21,6 +21,8 @@ class _FilterSheetState extends State<FilterSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Container(
       color: AppColors.background(context),
 
@@ -29,7 +31,7 @@ class _FilterSheetState extends State<FilterSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(AppStrings.filter, style: Styles.textStyle18),
+            Text(lang.filter, style: Styles.textStyle18),
             SizedBox(height: 20.h),
 
             RangeSlider(
@@ -79,7 +81,7 @@ class _FilterSheetState extends State<FilterSheet> {
                 ),
               ),
               child: Text(
-                AppStrings.filter,
+                lang.filter,
                 style: Styles.textStyle16.copyWith(
                   fontWeight: FontWeight.w600,
                   color: AppColors.background(context),

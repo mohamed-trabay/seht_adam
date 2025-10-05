@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
 import 'package:unique_supplement/core/utiles/app_router.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/features/home/data/models/product_model/product_model.dart';
 import 'package:unique_supplement/features/home/presentation/viwes/widgets/custom_buttom.dart';
@@ -16,6 +16,8 @@ class CustomItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     final bool hasDiscount =
         int.parse(productModel.price) < int.parse(productModel.regularPrice);
 
@@ -99,7 +101,7 @@ class CustomItem extends StatelessWidget {
 
                 SizedBox(height: 6.h),
                 CustomButton(
-                  title: AppStrings.moreOption,
+                  title: lang.moreOption,
                   onPressed: () {
                     GoRouter.of(
                       context,

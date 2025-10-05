@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/features/fav/presentation/manger/fav_cubit/fav_cubit.dart';
 import 'package:unique_supplement/features/fav/presentation/views/widgets/fav_container.dart';
 
@@ -9,6 +9,8 @@ class FavList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     context.read<FavCubit>().loadFavorites();
 
     return BlocBuilder<FavCubit, FavState>(
@@ -17,7 +19,7 @@ class FavList extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         } else if (state is FavoritesSuccess) {
           if (state.favorites.isEmpty) {
-            return const Center(child: Text(AppStrings.noFav));
+            return Center(child: Text(lang.noFav));
           }
           return ListView.builder(
             itemCount: state.favorites.length,

@@ -9,7 +9,7 @@ class CategoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final categories = StaticCategories.categories;
+    final categories = StaticCategories.getCategories(context);
 
     return SizedBox(
       height: 77.h,

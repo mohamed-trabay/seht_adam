@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
+import 'package:unique_supplement/core/localization/language_cubit/language_cubit.dart';
 import 'package:unique_supplement/features/home/presentation/viwes/widgets/custom_item.dart';
 import 'package:unique_supplement/features/search/presentation/views/manger/search_cubit/search_cubit.dart';
 
@@ -8,13 +10,22 @@ class SearchResultListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SearchCubit, SearchState>(
+    final lang = AppLocalizations.of(context)!;
+
+    return BlocConsumer<SearchCubit, SearchState>(
+      listener: (context, state) {
+        context.read<LanguageCubit>().stream.listen((langState) {
+          if (langState is LanguageChanged) {
+            context.read<SearchCubit>();
+          }
+        });
+      },
       builder: (context, state) {
         if (state is SearchLoading) {
           return const Center(child: CircularProgressIndicator());
         } else if (state is SearchSuccess) {
           if (state.products.isEmpty) {
-            return const Center(child: Text('لا توجد نتائج'));
+            return Center(child: Text(lang.noResult));
           }
           return GridView.builder(
             shrinkWrap: true,
@@ -38,7 +49,7 @@ class SearchResultListView extends StatelessWidget {
             ),
           );
         }
-        return const Center(child: Text('ابحث لعرض النتائج'));
+        return Center(child: Text(lang.searchToShow));
       },
     );
   }

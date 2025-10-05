@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
 import 'package:unique_supplement/features/search/presentation/views/manger/search_cubit/search_cubit.dart';
 
@@ -8,9 +9,11 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return TextField(
       decoration: InputDecoration(
-        hintText: 'بحث',
+        hintText: lang.searchHere,
         prefixIcon: const Icon(Icons.search),
         filled: true,
         fillColor: AppColors.background(context),

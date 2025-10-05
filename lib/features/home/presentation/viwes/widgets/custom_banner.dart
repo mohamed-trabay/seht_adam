@@ -1,8 +1,10 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_router.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/features/home/presentation/viwes/widgets/custom_buttom.dart';
 
@@ -22,8 +24,9 @@ class CustomBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Container(
-      // هنا الـ Shadow 🎨
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
@@ -42,6 +45,7 @@ class CustomBanner extends StatelessWidget {
             child: Image.asset(
               imagePath,
               width: double.infinity,
+
               height: 180.h,
               fit: BoxFit.cover,
             ),
@@ -64,6 +68,7 @@ class CustomBanner extends StatelessWidget {
           if (withOverlay)
             SizedBox(
               height: 180.h,
+
               child: Center(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -71,41 +76,45 @@ class CustomBanner extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        bannerText ?? AppStrings.banner1,
-                        textAlign: TextAlign.center,
-                        style: Styles.textStyle22.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          shadows: [
-                            Shadow(
-                              offset: const Offset(0, 2),
-                              blurRadius: 4,
-                              color: Colors.black.withOpacity(0.5),
-                            ),
-                          ],
+                      Flexible(
+                        child: Text(
+                          bannerText ?? lang.banner1,
+                          textAlign: TextAlign.center,
+                          style: Styles.textStyle22.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            shadows: [
+                              Shadow(
+                                offset: const Offset(0, 2),
+                                blurRadius: 4,
+                                color: Colors.black.withOpacity(0.5),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       SizedBox(height: 5.h),
-                      Text(
-                        bannerText1 ?? AppStrings.banner11,
-                        textAlign: TextAlign.center,
-                        style: Styles.textStyle12.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w400,
-                          shadows: [
-                            Shadow(
-                              offset: const Offset(0, 1),
-                              blurRadius: 3,
-                              color: Colors.black.withOpacity(0.5),
-                            ),
-                          ],
+                      Flexible(
+                        child: Text(
+                          bannerText1 ?? lang.banner11,
+                          textAlign: TextAlign.center,
+                          style: Styles.textStyle12.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w400,
+                            shadows: [
+                              Shadow(
+                                offset: const Offset(0, 1),
+                                blurRadius: 3,
+                                color: Colors.black.withOpacity(0.5),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       SizedBox(height: 8.h),
                       CustomButton(
                         height: 35.h,
-                        title: AppStrings.banner11Button,
+                        title: lang.banner11Button,
                         onPressed: () {
                           GoRouter.of(context).push(AppRouter.kStoreView);
                         },

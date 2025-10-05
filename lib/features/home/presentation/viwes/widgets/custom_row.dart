@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 
 class CustomRow extends StatelessWidget {
@@ -9,13 +9,15 @@ class CustomRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(title, style: Styles.textStyle18),
         GestureDetector(
           onTap: onTap,
-          child: Text(AppStrings.more, style: Styles.textStyle16),
+          child: Text(lang.more, style: Styles.textStyle16),
         ),
       ],
     );

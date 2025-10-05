@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:unique_supplement/core/errors/failures.dart';
 import 'package:unique_supplement/core/utiles/api_service.dart';
+import 'package:unique_supplement/core/utiles/local_storage_service.dart';
 import 'package:unique_supplement/features/home/data/models/product_model/product_model.dart';
 import 'package:unique_supplement/features/search/data/repos/search_repo.dart';
 
@@ -15,9 +16,11 @@ class SearchRepoImpl implements SearchRepo {
     String keyword,
   ) async {
     try {
+      final languageCode = await LocalStorageService.loadLanguage();
+
       var data = await apiService.get(
         endpoint: 'products',
-        queryParams: {'search': keyword, 'per_page': '8'},
+        queryParams: {'search': keyword, 'per_page': '8', 'lang': languageCode},
       );
 
       List<ProductModel> products =

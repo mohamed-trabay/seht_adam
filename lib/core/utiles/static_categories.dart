@@ -1,13 +1,17 @@
-import 'package:unique_supplement/core/utiles/app_strings.dart';
+import 'package:flutter/material.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/assets.dart';
 
 class StaticCategories {
-  static List<Map<String, String>> categories = [
-    {"image": AssetsData.category1, "name": AppStrings.category1},
-    {"image": AssetsData.category2, "name": AppStrings.category2},
-    {"image": AssetsData.category5, "name": AppStrings.category5},
+  static List<Map<String, String>> getCategories(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
 
-    {"image": AssetsData.category3, "name": AppStrings.category3},
-    {"image": AssetsData.category4, "name": AppStrings.category4},
-  ];
+    return [
+      {"image": AssetsData.category1, "name": lang.category1},
+      {"image": AssetsData.category2, "name": lang.category2},
+      {"image": AssetsData.category5, "name": lang.category5},
+      {"image": AssetsData.category3, "name": lang.category3},
+      {"image": AssetsData.category4, "name": lang.category4},
+    ];
+  }
 }

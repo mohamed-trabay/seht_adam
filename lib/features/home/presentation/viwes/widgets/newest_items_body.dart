@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/widgets/custom_app_bar.dart';
 import 'package:unique_supplement/features/home/presentation/viwes/widgets/custom_item_list.dart';
 
@@ -9,6 +9,8 @@ class NewestItemsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
@@ -17,7 +19,7 @@ class NewestItemsBody extends StatelessWidget {
             padding: EdgeInsets.all(20.0.r),
             child: Column(
               children: [
-                const CustomAppBar(title: AppStrings.newstsItems),
+                CustomAppBar(title: lang.newestItems),
                 SizedBox(height: 12.h),
                 const CustomItemList(),
               ],

@@ -3,8 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_router.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 import 'package:unique_supplement/core/utiles/assets.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/features/home/presentation/viwes/widgets/custom_buttom.dart';
@@ -27,13 +27,15 @@ class CustomBannerColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Column(
           children: [
             Text(
-              bannerText ?? AppStrings.banner1,
+              bannerText ?? lang.banner1,
               textAlign: TextAlign.center,
               style: Styles.textStyle22.copyWith(
                 fontWeight: FontWeight.bold,
@@ -48,7 +50,7 @@ class CustomBannerColumn extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              bannerText1 ?? AppStrings.banner11,
+              bannerText1 ?? lang.banner11,
               textAlign: TextAlign.center,
               style: Styles.textStyle12.copyWith(
                 fontWeight: FontWeight.w400,
@@ -79,7 +81,7 @@ class CustomBannerColumn extends StatelessWidget {
           ),
           child: CustomButton(
             height: 35.h,
-            title: buttonText ?? AppStrings.banner11Button,
+            title: buttonText ?? lang.banner11Button,
             onPressed:
                 onPressed ??
                 () {

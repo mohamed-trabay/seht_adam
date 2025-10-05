@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/features/cart/presentation/manger/cubit/cart_cubit.dart';
 import 'package:unique_supplement/features/cart/presentation/view/widgets/cart_container.dart';
 
@@ -9,6 +9,8 @@ class CartList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return BlocBuilder<CartCubit, CartState>(
       builder: (context, state) {
         if (state is CartLoading) {
@@ -16,7 +18,7 @@ class CartList extends StatelessWidget {
         } else if (state is CartLoaded) {
           final items = state.items;
           if (items.isEmpty) {
-            return const Center(child: Text(AppStrings.noCart));
+            return Center(child: Text(lang.noCart));
           }
 
           return ListView.builder(

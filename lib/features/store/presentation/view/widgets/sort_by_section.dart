@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 
 class SortBySection extends StatelessWidget {
   final String sortBy;
@@ -14,12 +14,14 @@ class SortBySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Column(
       children: [
-        const Align(
+        Align(
           alignment: Alignment.centerRight,
           child: Text(
-            AppStrings.sortBy,
+            lang.sortBy,
 
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
@@ -29,28 +31,28 @@ class SortBySection extends StatelessWidget {
           value: 'default',
           groupValue: sortBy,
           onChanged: onChanged,
-          title: const Text(AppStrings.defaultSorting),
+          title: Text(lang.defaultSorting),
         ),
         RadioListTile(
           activeColor: AppColors.corePrimary,
           value: 'popular',
           groupValue: sortBy,
           onChanged: onChanged,
-          title: const Text(AppStrings.popularity),
+          title: Text(lang.popularity),
         ),
         RadioListTile(
           activeColor: AppColors.corePrimary,
           value: 'topPriced',
           groupValue: sortBy,
           onChanged: onChanged,
-          title: const Text(AppStrings.highPrice),
+          title: Text(lang.highPrice),
         ),
         RadioListTile(
           activeColor: AppColors.corePrimary,
           value: 'newest',
           groupValue: sortBy,
           onChanged: onChanged,
-          title: const Text(AppStrings.newestFirst),
+          title: Text(lang.newestFirst),
         ),
       ],
     );

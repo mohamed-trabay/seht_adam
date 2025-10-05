@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/core/widgets/custom_app_bar.dart';
 import 'package:unique_supplement/core/widgets/custom_text_field.dart';
@@ -10,17 +11,19 @@ class SearchViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Padding(
       padding: EdgeInsets.all(20.0.r),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CustomAppBar(title: 'البحث'),
+          CustomAppBar(title: lang.search),
           SizedBox(height: 20.h),
 
           const CustomTextField(),
           SizedBox(height: 16.h),
-          Text('النتائج', style: Styles.textStyle18),
+          Text(lang.result, style: Styles.textStyle18),
           SizedBox(height: 16.h),
           const Expanded(child: SearchResultListView()),
         ],

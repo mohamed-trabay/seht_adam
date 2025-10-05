@@ -4,6 +4,7 @@ import 'package:unique_supplement/core/widgets/custom_error_message.dart';
 import 'package:unique_supplement/core/widgets/custom_loading_indicator.dart';
 import 'package:unique_supplement/features/home/presentation/manger/newest_product_cubit/cubit/newest_product_cubit.dart';
 import 'package:unique_supplement/features/home/presentation/viwes/widgets/custom_item.dart';
+import 'package:unique_supplement/core/localization/language_cubit/language_cubit.dart';
 
 class CustomItemList extends StatelessWidget {
   final int? limit;
@@ -12,7 +13,14 @@ class CustomItemList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewestProductCubit, NewestProductState>(
+    return BlocConsumer<NewestProductCubit, NewestProductState>(
+      listener: (context, state) {
+        context.read<LanguageCubit>().stream.listen((langState) {
+          if (langState is LanguageChanged) {
+            context.read<NewestProductCubit>().fetchNewestProduct();
+          }
+        });
+      },
       builder: (context, state) {
         if (state is NewestProductSuccess) {
           final products = state.products;

@@ -3,14 +3,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/theme/theme_cubit/theme_cubit.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 
 class ThemeButton extends StatelessWidget {
   const ThemeButton({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return BlocBuilder<ThemeCubit, ThemeState>(
@@ -49,7 +51,7 @@ class ThemeButton extends StatelessWidget {
                   ),
                   SizedBox(width: 12.w),
                   Text(
-                    AppStrings.changeTheme,
+                    lang.changeTheme,
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
@@ -65,7 +67,7 @@ class ThemeButton extends StatelessWidget {
                     child: _buildThemeOption(
                       context: context,
                       theme: ThemeMode.light,
-                      label: AppStrings.lightMode,
+                      label: lang.lightMode,
                       icon: Icons.light_mode,
                       isSelected: currentTheme == ThemeMode.light,
                       isDarkMode: isDarkMode,
@@ -76,7 +78,7 @@ class ThemeButton extends StatelessWidget {
                     child: _buildThemeOption(
                       context: context,
                       theme: ThemeMode.dark,
-                      label: AppStrings.darkMode,
+                      label: lang.darkMode,
                       icon: Icons.dark_mode,
                       isSelected: currentTheme == ThemeMode.dark,
                       isDarkMode: isDarkMode,
@@ -87,7 +89,7 @@ class ThemeButton extends StatelessWidget {
                     child: _buildThemeOption(
                       context: context,
                       theme: ThemeMode.system,
-                      label: AppStrings.systemMode,
+                      label: lang.systemMode,
                       icon: Icons.brightness_auto,
                       isSelected: currentTheme == ThemeMode.system,
                       isDarkMode: isDarkMode,

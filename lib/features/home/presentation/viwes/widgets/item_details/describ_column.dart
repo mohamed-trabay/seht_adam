@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/features/home/data/models/product_model/product_model.dart';
 
@@ -18,6 +18,8 @@ class _DescribColumnState extends State<DescribColumn> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     final description = widget.products.description;
 
     if (description.trim().isEmpty) {
@@ -25,12 +27,12 @@ class _DescribColumnState extends State<DescribColumn> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            AppStrings.description,
+            lang.description,
             style: Styles.textStyle16.copyWith(fontWeight: FontWeight.w600),
           ),
           SizedBox(height: 10.h),
           Text(
-            'لا يوجد وصف',
+            lang.noDescription,
             style: Styles.textStyle16.copyWith(
               fontWeight: FontWeight.w400,
               color: Colors.grey,
@@ -44,7 +46,7 @@ class _DescribColumnState extends State<DescribColumn> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          AppStrings.description,
+          lang.description,
           style: Styles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10.h),
@@ -89,7 +91,7 @@ class _DescribColumnState extends State<DescribColumn> {
           child: Padding(
             padding: EdgeInsets.only(top: 4.h),
             child: Text(
-              isExpanded ? 'قراءة أقل' : 'قراءة المزيد',
+              isExpanded ? lang.readLess : lang.readMore,
               style: Styles.textStyle16.copyWith(
                 fontWeight: FontWeight.w500,
                 color: Colors.blue,

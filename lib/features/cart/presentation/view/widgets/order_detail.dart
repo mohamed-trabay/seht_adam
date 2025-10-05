@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
 import 'package:unique_supplement/core/utiles/app_router.dart';
-import 'package:unique_supplement/core/utiles/app_strings.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/features/cart/presentation/manger/cubit/cart_cubit.dart';
 import 'package:unique_supplement/features/cart/presentation/view/widgets/order_row.dart';
@@ -15,6 +15,8 @@ class OrderDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return BlocBuilder<CartCubit, CartState>(
       builder: (context, state) {
         double subtotal = 0;
@@ -59,20 +61,20 @@ class OrderDetail extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 OrderRow(
-                  title: AppStrings.itemTotal,
+                  title: lang.itemTotal,
 
                   price: '${subtotal.toStringAsFixed(2)} ر.س',
                 ),
                 SizedBox(height: 11.h),
                 OrderRow(
-                  title: AppStrings.discount,
+                  title: lang.discount,
                   price: '${discount.toStringAsFixed(2)} ر.س',
                 ),
                 Divider(height: 30.h, thickness: 1),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(AppStrings.total, style: Styles.textStyle18),
+                    Text(lang.total, style: Styles.textStyle18),
                     Text(
                       '${total.toStringAsFixed(2)} ر.س',
                       style: Styles.textStyle18,
@@ -81,7 +83,7 @@ class OrderDetail extends StatelessWidget {
                 ),
                 SizedBox(height: 25.h),
                 CustomButton(
-                  title: AppStrings.checkout,
+                  title: lang.checkout,
                   height: 45.h,
                   onPressed: () {
                     GoRouter.of(

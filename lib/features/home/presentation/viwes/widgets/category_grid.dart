@@ -8,7 +8,7 @@ class CategoryGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final categories = StaticCategories.categories;
+    final categories = StaticCategories.getCategories(context);
 
     return GridView.builder(
       shrinkWrap: true,
