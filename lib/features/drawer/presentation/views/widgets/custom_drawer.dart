@@ -18,7 +18,9 @@ class CustomDrawer extends StatelessWidget {
         children: [
           Center(
             child: Image.asset(
-              AssetsData.logo,
+              Theme.of(context).brightness == Brightness.dark
+                  ? AssetsData.darklogo
+                  : AssetsData.logo,
               width: 150.w,
               height: 150.h,
               fit: BoxFit.contain,

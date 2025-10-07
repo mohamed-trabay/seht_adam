@@ -11,46 +11,46 @@ class HomeAppbar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 43.h,
-      child: Stack(
-        alignment: Alignment.center,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Center(
-            child: Image.asset(
-              AssetsData.logo,
-              height: 40.h,
-              fit: BoxFit.contain,
+          /// ====== Left side (Menu) ======
+          IconButton(
+            icon: const Icon(Icons.menu, size: 28),
+            onPressed: () {
+              Scaffold.of(context).openDrawer();
+            },
+          ),
+
+          /// ====== Center (Logo) ======
+          Expanded(
+            child: Center(
+              child: Image.asset(
+                Theme.of(context).brightness == Brightness.dark
+                    ? AssetsData.darklogo
+                    : AssetsData.logo,
+                height: 40.h,
+                fit: BoxFit.contain,
+              ),
             ),
           ),
 
-          Positioned(
-            left: 0,
-            child: Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.search, size: 28),
-                  onPressed: () {
-                    GoRouter.of(context).push(AppRouter.kSerchView);
-                  },
-                ),
-                SizedBox(width: 10.w),
-                IconButton(
-                  onPressed: () {
-                    GoRouter.of(context).push(AppRouter.kCartView);
-                  },
-                  icon: const Icon(Icons.shopping_cart_outlined, size: 28),
-                ),
-              ],
-            ),
-          ),
-
-          Positioned(
-            right: 0,
-            child: IconButton(
-              icon: const Icon(Icons.menu, size: 28),
-              onPressed: () {
-                Scaffold.of(context).openDrawer();
-              },
-            ),
+          Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.search, size: 28),
+                onPressed: () {
+                  GoRouter.of(context).push(AppRouter.kSerchView);
+                },
+              ),
+              SizedBox(width: 5.w),
+              IconButton(
+                icon: const Icon(Icons.shopping_cart_outlined, size: 28),
+                onPressed: () {
+                  GoRouter.of(context).push(AppRouter.kCartView);
+                },
+              ),
+            ],
           ),
         ],
       ),

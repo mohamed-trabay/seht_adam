@@ -30,6 +30,8 @@ class CustomItem extends StatelessWidget {
       child: Stack(
         children: [
           Container(
+            height: 250.h,
+            width: 160.w,
             decoration: BoxDecoration(
               color: AppColors.background(context),
               boxShadow: [
@@ -47,11 +49,14 @@ class CustomItem extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Expanded(
-                  child: CustomItemImage(
-                    imageURL:
-                        productModel.images.isNotEmpty
-                            ? productModel.images[0].src
-                            : 'https://testapp.zbooma.com/wp-content/uploads/2025/09/placeholder.jpg',
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: CustomItemImage(
+                      imageURL:
+                          productModel.images.isNotEmpty
+                              ? productModel.images[0].src
+                              : 'https://testapp.zbooma.com/wp-content/uploads/2025/09/placeholder.jpg',
+                    ),
                   ),
                 ),
                 SizedBox(height: 8.h),
@@ -80,7 +85,7 @@ class CustomItem extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        '${productModel.regularPrice} ر.س',
+                        '${productModel.regularPrice} ${lang.rS}',
                         style: Styles.textStyle12.copyWith(
                           color: Colors.grey,
                           decoration: TextDecoration.lineThrough,
@@ -88,14 +93,14 @@ class CustomItem extends StatelessWidget {
                       ),
                       SizedBox(width: 6.w),
                       Text(
-                        '${productModel.price} ر.س',
+                        '${productModel.price} ${lang.rS}',
                         style: Styles.textStyle14Bold.copyWith(),
                       ),
                     ],
                   )
                 else
                   Text(
-                    '${productModel.price} ر.س',
+                    '${productModel.price} ${lang.rS}',
                     style: Styles.textStyle14Bold,
                   ),
 

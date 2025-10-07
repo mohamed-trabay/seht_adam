@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:badges/badges.dart' as custom_badge;
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
 
 class CustomBottomNav extends StatelessWidget {
@@ -19,6 +20,8 @@ class CustomBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Container(
       height: 80.h,
       decoration: BoxDecoration(
@@ -34,22 +37,22 @@ class CustomBottomNav extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(context, Icons.home_outlined, 'الرئيسية', 0),
+          _buildNavItem(context, Icons.home_outlined, lang.home, 0),
           _buildNavItem(
             context,
             Icons.favorite_outline,
-            'المفضلة',
+            lang.fav,
             1,
             badgeCount: favCount,
           ),
           _buildNavItem(
             context,
             Icons.shopping_cart_outlined,
-            'العربة',
+            lang.mainCart,
             2,
             badgeCount: cartCount,
           ),
-          _buildNavItem(context, Icons.store_outlined, 'المتجر', 3),
+          _buildNavItem(context, Icons.store_outlined, lang.store, 3),
         ],
       ),
     );

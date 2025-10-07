@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
 import 'package:unique_supplement/core/widgets/action_button.dart';
 import 'package:unique_supplement/features/home/data/models/product_model/product_model.dart';
@@ -12,6 +13,8 @@ class PriceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     final bool hasDiscount =
         int.parse(products.price) < int.parse(products.regularPrice);
 
@@ -26,17 +29,17 @@ class PriceRow extends StatelessWidget {
             ? Row(
               children: [
                 Text(
-                  '$totalOldPrice ر.س',
+                  '$totalOldPrice ${lang.rS}',
                   style: Styles.textStyle16.copyWith(
                     color: Colors.grey,
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
                 SizedBox(width: 6.h),
-                Text('$totalPrice ر.س', style: Styles.textStyle18),
+                Text('$totalPrice ${lang.rS}', style: Styles.textStyle18),
               ],
             )
-            : Text('$totalPrice ر.س', style: Styles.textStyle18),
+            : Text('$totalPrice ${lang.rS}', style: Styles.textStyle18),
 
         ActionButton(product: products, quantity: quantity),
       ],

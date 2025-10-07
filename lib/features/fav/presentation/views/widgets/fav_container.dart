@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/core/utiles/app_colors.dart';
 import 'package:unique_supplement/core/utiles/app_router.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
@@ -15,6 +16,8 @@ class FavContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return GestureDetector(
       onTap: () {
         GoRouter.of(context).push(AppRouter.kItemDetailsView, extra: product);
@@ -70,7 +73,7 @@ class FavContainer extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '${product.price} ر.س',
+                              '${product.price} ${lang.rS}',
                               style: Styles.textStyle14Bold,
                             ),
                             ActionButton(

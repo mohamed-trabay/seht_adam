@@ -34,6 +34,7 @@ class AppLocalizations {
       'read_more': 'Read More',
       'read_less': 'Read Less',
       'more_option': 'Select an option',
+      'r_s': 'R.S',
 
       // Category
       'category1': 'Newborn Care',
@@ -70,6 +71,7 @@ class AppLocalizations {
 
       // Cart
       'cart': 'Shopping Cart',
+      'main_cart': 'Cart',
       'total': 'Total:',
       'item_total': 'Products Price',
       'discount': 'Discount',
@@ -90,6 +92,7 @@ class AppLocalizations {
       'resut': 'Results',
 
       // Store
+      'store': 'Store',
       'all_product': 'All Products',
       'filter': 'Filter Products',
       'sort_by': 'Sort by:',
@@ -154,6 +157,7 @@ class AppLocalizations {
       'remove_from_cart': 'احذف من السله',
       'read_more': 'قراءة المزيد',
       'read_less': 'قراءة أقل',
+      'r_s': 'ر.س',
 
       'more_option': 'تحديد احد الخيارات',
       // search
@@ -199,6 +203,8 @@ class AppLocalizations {
 
       // Cart
       'cart': 'سلة التسوق',
+      'main_cart': 'العربة',
+
       'total': 'المجموع:',
       'item_total': 'سعر المنتجات',
       'discount': 'الخصم',
@@ -213,6 +219,8 @@ class AppLocalizations {
       'add_all_to_cart': 'اضف الجميع الي السلة',
 
       // Store
+      'store': 'المتجر',
+
       'all_product': 'جميع المنتجات',
       'filter': 'فلترة المنتجات',
       'sort_by': 'ترتيب حسب:',
@@ -283,6 +291,7 @@ class AppLocalizations {
   String get readLess => translate('read_less');
 
   String get moreOption => translate('more_option');
+  String get rS => translate('r_s');
 
   // Category
   String get category1 => translate('category1');
@@ -319,6 +328,7 @@ class AppLocalizations {
 
   // Cart
   String get cart => translate('cart');
+  String get mainCart => translate('main_cart');
   String get total => translate('total');
   String get itemTotal => translate('item_total');
   String get discount => translate('discount');
@@ -341,6 +351,7 @@ class AppLocalizations {
   String get result => translate('resut');
 
   // Store
+  String get store => translate('store');
   String get allProduct => translate('all_product');
   String get filter => translate('filter');
   String get sortBy => translate('sort_by');

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   //  Primary Brand Color
-  static const Color primary = Colors.green;
+  static const Color primary = Colors.blue;
 
   //  Light Theme Colors
   static const Color lightBackground = Colors.white;

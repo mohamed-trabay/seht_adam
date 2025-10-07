@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:unique_supplement/core/localization/app_localizations.dart';
 import 'package:unique_supplement/features/cart/data/models/cart_model.dart';
 import 'package:unique_supplement/core/widgets/custom_counter.dart';
 import 'package:unique_supplement/core/utiles/styles.dart';
@@ -11,6 +12,8 @@ class PriceCounter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLocalizations.of(context)!;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -21,7 +24,7 @@ class PriceCounter extends StatelessWidget {
           },
         ),
         Text(
-          '${cartItem.totalPrice.toStringAsFixed(2)} ر.س',
+          '${cartItem.totalPrice.toStringAsFixed(2)} ${lang.rS}',
           style: Styles.textStyle14Bold,
         ),
       ],

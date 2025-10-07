@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:unique_supplement/core/localization/language_cubit/language_cubit.dart';
 import 'package:unique_supplement/core/widgets/custom_error_message.dart';
 import 'package:unique_supplement/core/widgets/custom_loading_indicator.dart';
@@ -15,6 +16,7 @@ class StoreList extends StatelessWidget {
       listener: (context, state) {
         context.read<LanguageCubit>().stream.listen((langState) {
           if (langState is LanguageChanged) {
+            // ignore: use_build_context_synchronously
             context.read<FilteredProductCubit>().fetchFilteredProducts();
           }
         });
@@ -29,11 +31,11 @@ class StoreList extends StatelessWidget {
             itemBuilder: (context, index) {
               return CustomItem(productModel: state.products[index]);
             },
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 17,
-              childAspectRatio: 2.4 / 4,
+              mainAxisSpacing: 16.h,
+              crossAxisSpacing: 17.w,
+              childAspectRatio: 2.6.w / 4.h,
             ),
           );
         } else if (state is FilteredProductsFailure) {

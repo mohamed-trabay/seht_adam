@@ -63,12 +63,12 @@ class OrderDetail extends StatelessWidget {
                 OrderRow(
                   title: lang.itemTotal,
 
-                  price: '${subtotal.toStringAsFixed(2)} ر.س',
+                  price: '${subtotal.toStringAsFixed(2)} ${lang.rS}',
                 ),
                 SizedBox(height: 11.h),
                 OrderRow(
                   title: lang.discount,
-                  price: '${discount.toStringAsFixed(2)} ر.س',
+                  price: '${discount.toStringAsFixed(2)} ${lang.rS}',
                 ),
                 Divider(height: 30.h, thickness: 1),
                 Row(
@@ -76,7 +76,7 @@ class OrderDetail extends StatelessWidget {
                   children: [
                     Text(lang.total, style: Styles.textStyle18),
                     Text(
-                      '${total.toStringAsFixed(2)} ر.س',
+                      '${total.toStringAsFixed(2)} ${lang.rS}',
                       style: Styles.textStyle18,
                     ),
                   ],

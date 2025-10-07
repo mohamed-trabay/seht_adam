@@ -37,7 +37,13 @@ class _SplashViewBodyState extends State<SplashViewBody>
         opacity: _fadeAnimation,
         child: ScaleTransition(
           scale: _scaleAnimation,
-          child: Image.asset(AssetsData.logo, width: 120.w, height: 120.h),
+          child: Image.asset(
+            Theme.of(context).brightness == Brightness.dark
+                ? AssetsData.darklogo
+                : AssetsData.logo,
+            width: 120.w,
+            height: 120.h,
+          ),
         ),
       ),
     );

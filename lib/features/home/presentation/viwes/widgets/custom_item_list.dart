@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:unique_supplement/core/widgets/custom_error_message.dart';
 import 'package:unique_supplement/core/widgets/custom_loading_indicator.dart';
 import 'package:unique_supplement/features/home/presentation/manger/newest_product_cubit/cubit/newest_product_cubit.dart';
@@ -36,11 +37,11 @@ class CustomItemList extends StatelessWidget {
             itemBuilder: (context, index) {
               return CustomItem(productModel: products[index]);
             },
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 17,
-              childAspectRatio: 2.6 / 4,
+              mainAxisSpacing: 16.h,
+              crossAxisSpacing: 17.w,
+              childAspectRatio: 2.6.w / 4.h,
             ),
           );
         } else if (state is NewestProductFailire) {

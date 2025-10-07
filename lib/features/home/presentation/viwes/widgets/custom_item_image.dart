@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:unique_supplement/core/widgets/custom_loading_indicator.dart';
 
 class CustomItemImage extends StatelessWidget {
@@ -11,10 +12,11 @@ class CustomItemImage extends StatelessWidget {
     return ClipRRect(
       borderRadius: const BorderRadius.all(Radius.circular(16)),
       child: AspectRatio(
-        aspectRatio: 2.6 / 4,
+        aspectRatio: 2.6.w / 4.h,
         child: CachedNetworkImage(
           imageUrl: imageURL,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
+
           placeholder: (context, url) => const CustomLoadingIndicator(),
           errorWidget: (context, url, error) => const Icon(Icons.error),
         ),

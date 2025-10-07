@@ -24,11 +24,14 @@ class ItemDetailsImage extends StatelessWidget {
         Positioned(
           left: 0,
           top: 10,
-          child: IconButton(
-            icon: const Icon(Icons.arrow_forward, size: 28),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back, size: 28),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
           ),
         ),
         // ignore: prefer_const_constructors

@@ -9,10 +9,9 @@ class CustomAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      textDirection: TextDirection.ltr,
       children: [
         IconButton(
-          icon: const Icon(Icons.arrow_forward, size: 25),
+          icon: const Icon(Icons.arrow_back, size: 25),
           onPressed: () {
             Navigator.of(context).pop();
           },
