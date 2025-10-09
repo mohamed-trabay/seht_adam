@@ -54,10 +54,8 @@ class NotificationService {
     final payload = response.payload;
 
     if (payload == 'offers_page') {
-      // navigatorKey.currentState?.pushNamed('/offers');
       debugPrint('Navigate to offers page');
     } else if (payload == 'products_page') {
-      // navigatorKey.currentState?.pushNamed('/products');
       debugPrint('Navigate to products page');
     }
   }
@@ -85,7 +83,7 @@ class NotificationService {
       now.year,
       now.month,
       now.day,
-      1,
+      22,
       0,
     );
 
@@ -95,7 +93,7 @@ class NotificationService {
 
     try {
       await _notifications.zonedSchedule(
-        1, // notification ID
+        1,
         '🛍️ عروض حصرية بتستناك!',
         'شوف أحدث المنتجات والعروض المميزة دلوقتي 🎁',
         scheduledDate,

@@ -1,4 +1,6 @@
 import 'package:go_router/go_router.dart';
+import 'package:unique_supplement/features/auth/presentation/views/sign_in_view.dart';
+import 'package:unique_supplement/features/auth/presentation/views/sign_up_view.dart';
 import 'package:unique_supplement/features/cart/presentation/view/cart_view.dart';
 import 'package:unique_supplement/features/drawer/presentation/views/profiel_view.dart';
 import 'package:unique_supplement/features/drawer/presentation/views/settings_view.dart';
@@ -27,6 +29,9 @@ abstract class AppRouter {
   static const kPaymentsView = '/paymentview';
   static const kPrpfielView = '/profielview';
   static const ksettingsView = '/settingsview';
+  static const ksignInView = '/signinview';
+
+  static const ksignUpView = '/signupview';
 
   static final router = GoRouter(
     routes: [
@@ -91,6 +96,14 @@ abstract class AppRouter {
 
           return PaymentPage(amount: amount, orderId: orderId, iframeUrl: '');
         },
+      ),
+      GoRoute(
+        path: ksignInView,
+        builder: (context, state) => const SignInView(),
+      ),
+      GoRoute(
+        path: ksignUpView,
+        builder: (context, state) => const SignUpScreen(),
       ),
     ],
   );

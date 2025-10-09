@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -66,7 +67,7 @@ class CustomDrawer extends StatelessWidget {
 
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
-            title: Text(lang.logout, style: TextStyle(color: Colors.red)),
+            title: Text(lang.logout, style: const TextStyle(color: Colors.red)),
             onTap: () {
               Navigator.pop(context);
               _showLogoutDialog(context);
@@ -92,8 +93,13 @@ class CustomDrawer extends StatelessWidget {
                 child: const Text('إلغاء'),
               ),
               TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
+                onPressed: () async {
+                  Navigator.pop(context); // إغلاق الـ Dialog
+
+                  await FirebaseAuth.instance.signOut();
+
+                  // ignore: use_build_context_synchronously
+                  GoRouter.of(context).pushReplacement(AppRouter.ksignInView);
                 },
                 child: const Text('تأكيد', style: TextStyle(color: Colors.red)),
               ),

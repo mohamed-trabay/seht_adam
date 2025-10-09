@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "523354224083",
+    "project_id": "seht-adam",
+    "storage_bucket": "seht-adam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:523354224083:android:605f04af38cdacdc542b26",
+        "android_client_info": {
+          "package_name": "com.yourdomain.sehtadam"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKNhZsDTQhLM_KtvkhqaT5hATyuNjdBVs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
